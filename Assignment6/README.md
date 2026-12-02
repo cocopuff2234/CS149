@@ -69,8 +69,8 @@ output lands in `PID.out` / `PID.err` and the shell prints both files:
 ```
 $ ./shell
 % ./countnames test/names1.txt test/names2.txt
+child 792 exited with status 0
 Warning - file test/names1.txt line 3 is empty.
-child 501 exited with status 0
 Tom Wu: 4
 Jenn Xu: 2
 %
@@ -221,12 +221,12 @@ and helgrind finds no unsynchronized access to shared data.
 
 ```
 $ valgrind --leak-check=full ./countnames test/threads1.txt test/threads2.txt test/threads3.txt > /dev/null
-==489==     in use at exit: 0 bytes in 0 blocks
-==489==   total heap usage: 622 allocs, 622 frees, 35,803 bytes allocated
-==489== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==755==     in use at exit: 0 bytes in 0 blocks
+==755==   total heap usage: 622 allocs, 622 frees, 35,803 bytes allocated
+==755== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 
 $ valgrind --tool=helgrind ./countnames test/threads1.txt test/threads2.txt test/threads3.txt > /dev/null
-==494== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 7248 from 20)
+==770== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 7232 from 21)
 ```
 
 ### 9. Through the shell
@@ -237,15 +237,15 @@ process (one PID, one `PID.out`, one `PID.err`) and prints the result.
 ```
 $ ./shell
 % ./countnames test/names1.txt test/names2.txt
+child 792 exited with status 0
 Warning - file test/names1.txt line 3 is empty.
-child 501 exited with status 0
 Tom Wu: 4
 Jenn Xu: 2
 % ./nonexistent x
 error: cannot execute ./nonexistent
 %
 $ ls *.out *.err
-501.err  501.out
+792.err  792.out
 ```
 
 ## Design
